@@ -484,6 +484,11 @@ body {
   .chat-msgs { max-height: 58vh; }
 }
 </style>
+<!-- Comportamento de app: sem zoom, sem puxar a tela, sem andar para o lado. Regra em _meta/instrucao_projetos.md. -->
+<style id="app-comportamento">
+  html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+</style>
+<script>["gesturestart", "gesturechange"].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); });</script>
 </head>
 <body>
 <div id="splash">
