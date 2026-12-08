@@ -1,7 +1,7 @@
 # Fala Direito! — Contexto Atual
 
 **Atualizado em:** 08/12/2026
-**Estado em produção:** v0.47 — gravação retomável integrada e tela ligada pedida na hora do toque (publicada em 08/12/2026, conferida no ar às 07:55)
+**Estado em produção:** v0.48 — app inteiro repaginado (visual de app no celular, tela larga no desktop, marca M2Labs), sem mudar o funcionamento (publicada em 08/12/2026, conferida no ar às 08:40). Base de funcionamento: v0.47 (gravação retomável e tela ligada pedida no toque).
 **App:** https://fala-direito.pages.dev · **GitHub:** https://github.com/marcelomendesnai/fala-direito · **Notion:** https://app.notion.com/p/43040f5d229c81c78783df9c4d7e3f0f
 
 ## Propósito do projeto
@@ -196,6 +196,30 @@ Teste local (navegador do PC com microfone simulado e com a mesma regra do iPhon
 - Trava solta à força durante a gravação: um toque pediu de novo e foi aceito.
 - Ainda falta a prova no iPhone de verdade (bloqueio real da tela e retomada).
 - Publicada em 08/12/2026 com aprovação do Marcelo: `main` em `b0a6754`; o app no ar mostra v0.47, serve `recording-store.js` e o servidor responde.
+
+## Implementado nesta etapa (v0.48) — repaginação visual
+
+Feita com a skill `repaginar-app`, refinando a identidade aprovada "Aurora Noir" (fundo escuro, degradê violeta para ciano). Só a camada visual mudou: nenhum `id`, chamada ao servidor, chave do armazenamento local ou cálculo foi alterado (conferido contra a v0.47).
+
+- **Fonte:** Plus Jakarta Sans em toda a interface (Inter e Space Grotesk eram proibidas); DM Sans só no wordmark M2Labs e Fraunces só em "por Marcelo Mendes". Botões e campos herdam a fonte (sem isso caíam em Arial).
+- **Medidas de app:** texto 16px, apoio 14px, rótulo 12px no mínimo, campos com 16px (o iPhone não amplia ao tocar) e toques de 44px.
+- **Celular:** topo congelado; menu de baixo com Gravar, Preparar, Evolução, Regras e Biblioteca, respeitando a área segura; Saúde virou ícone no topo; sem zoom (viewport, `touch-action` e bloqueio do gesto); nada anda para o lado.
+- **Desktop (1024px+):** coluna lateral com o menu; tela de gravar com palco (tempo e botão) e painel "Sessão" (rigor, tela preta e banco) ao lado; conteúdo até min(1680px, 96vw); regras, evolução, biblioteca e preparações em duas colunas a partir de 1280px; saúde em três; contexto, revisão e chat em coluna de leitura.
+- **Botão de gravar:** só ícone de linha quando parado (o texto "GPS ativo" saiu a pedido do Marcelo); quadrado com "Parar" gravando; play com "Retomar" pausado.
+- **Emojis:** trocados por texto ou ícone de linha em botões, etiquetas do laudo e cartões da evolução.
+- **Ações do laudo:** "Nova gravação" em destaque e as demais numa grade; botões "Voltar" passaram a discretos.
+- **Barra de rolagem lateral escondida** a pedido do Marcelo: rola com dedo, roda do mouse e touchpad. Caixas de texto mantêm a barra.
+- **Marca:** rodapé oficial M2Labs (castor em imagem, 40px, sem sombra) e splash com v0.48.
+- **Encerrado:** o ramo `app-comportamento` (04/12) ficou coberto por esta versão e pode ser aposentado; ramo de trabalho no GitHub: `repaginacao-v048`.
+
+Teste local (dados fictícios, sem conta real): telas conferidas em 375, 1280 e 1920px; gravação com microfone simulado iniciou, contou o tempo e ao parar levou ao contexto; tela pausada conferida; nenhuma fonte proibida; roda do mouse rola; nenhum erro novo no console. A tecla End não rolou a página no teste, igual à v0.47.
+
+Publicada em 08/12/2026 com aprovação do Marcelo: `main` em `8d01228`; o app no ar é idêntico à `main`, serve `recording-store.js` e o castor, e abriu sem erros no console.
+
+## Próxima etapa (v0.48)
+
+- No iPhone: conferir o topo congelado, o menu de baixo sem cobrir o fim das telas, a pinça e o toque duplo sem zoom e a barra de horas na cor do topo.
+- Seguir valendo a prova da v0.47 abaixo (tela ligada e retomada no iPhone).
 
 ## Próxima etapa (v0.47)
 
