@@ -545,12 +545,13 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 
 /* ---- Celular e tablet (até 1023px): app de verdade, sem cartão flutuante ---- */
 @media (max-width: 1023px) {
-  body { padding: 0; }
-  .wrap { max-width: none; padding-bottom: calc(var(--menu-h) + env(safe-area-inset-bottom) + 8px); }
-  .app { border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: clip; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body { padding: 0; background: var(--bg); } /* fundo liso no celular: sem a vinheta dos brilhos */
+  .wrap { max-width: none; overflow-x: hidden; padding-bottom: calc(var(--menu-h) + env(safe-area-inset-bottom) + 8px); }
+  /* overflow visível: no iPhone, overflow clip/hidden aqui corta o menu fixo de baixo na borda do app */
+  .app { border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;
     padding: calc(env(safe-area-inset-top) + 10px) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
-    background: rgba(10,14,23,0.96); border-bottom: 1px solid var(--border); } /* sem backdrop-filter: ele prenderia o menu fixo dentro do topo */
+    background: var(--bg); border-bottom: 1px solid rgba(255,255,255,0.06); } /* topo opaco, da cor da página; sem backdrop-filter: ele prenderia o menu fixo */
   .header::after { display: none; }
   .marca { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 10px; min-width: 0; }
   .header h1 { font-size: 22px; }
@@ -559,7 +560,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   /* Barra de baixo: 5 telas; Saúde fica no ícone do topo */
   .desktop-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
     padding: 6px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
-    background: rgba(10,14,23,0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-top: 1px solid var(--border); }
+    background: var(--bg); border-top: 1px solid rgba(255,255,255,0.08); } /* menu opaco: nada aparece por trás */
   .desktop-nav button { flex-direction: column; justify-content: center; gap: 3px; min-height: 52px; padding: 4px 2px; border: 0; background: transparent; color: var(--text-dim); font-size: var(--fs-rotulo); font-weight: 600; border-radius: var(--r-md); }
   .desktop-nav button.on { color: var(--text); }
   .desktop-nav button[data-tela="saude"] { display: none; }
@@ -771,6 +772,9 @@ button, input, select, textarea { font-family: inherit; } /* botões não herdam
 .wrap, .chat-msgs { scrollbar-width: none; -ms-overflow-style: none; }
 .wrap::-webkit-scrollbar, .chat-msgs::-webkit-scrollbar { display: none; width: 0; height: 0; }
 #recLabel:empty { display: none; } /* parado: só o ícone, sem texto (pedido de 08/12) */
+/* App instalado na tela inicial do iPhone: o iOS informa 100dvh menor que a tela (falta a altura da barra de horas)
+   e sobra uma faixa vazia embaixo, que também empurra o menu fixo para cima. 100vh vale a tela inteira nesse modo. */
+@media (display-mode: standalone), (display-mode: fullscreen) { html, body { height: 100vh; } }
 </style>
 <!-- Comportamento de app no celular (instrucao_projetos.md): sem zoom em 3 peças (viewport, touch-action, gesto bloqueado), sem esticar, sem andar para o lado -->
 <style id="app-comportamento">
@@ -781,10 +785,10 @@ button, input, select, textarea { font-family: inherit; } /* botões não herdam
 </head>
 <body>
 <div id="splash">
-  <img class="sp-castor" src="m2labs-castor.png" alt="M2Labs" width="108" height="108">
+  <img class="sp-castor" src="m2labs-castor.png?v=0481" alt="M2Labs" width="108" height="108">
   <div class="sp-word">M<span class="sp-2">2</span>Labs</div>
   <div class="sp-sign">por Marcelo Mendes</div>
-  <div class="sp-app">Fala direito! · v0.48</div>
+  <div class="sp-app">Fala direito! · v0.48.1</div>
 </div>
 <svg class="defs-grad" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><defs><linearGradient id="gradMarca" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="gradRec" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#ff8a9b"/><stop offset="1" stop-color="#ff2d55"/></linearGradient></defs></svg>
 <div class="wrap">
@@ -1041,9 +1045,9 @@ button, input, select, textarea { font-family: inherit; } /* botões não herdam
   </div>
   <!-- v0.48: rodapé oficial M2Labs (componente drop-in, variante fundo escuro, castor = imagem oficial 40px, sem sombra). -->
   <footer class="m2-sig m2-dark">
-    <div class="m2-app">Fala direito! <span class="sep">|</span> Fase 1 · v0.48</div>
+    <div class="m2-app">Fala direito! <span class="sep">|</span> Fase 1 · v0.48.1</div>
     <div class="m2-line"></div>
-    <img class="m2-castor" src="m2labs-castor.png" alt="" width="40" height="40">
+    <img class="m2-castor" src="m2labs-castor.png?v=0481" alt="" width="40" height="40">
     <div class="m2-word">M<b>2</b>Labs</div>
     <div class="m2-sign">por Marcelo Mendes</div>
   </footer>
