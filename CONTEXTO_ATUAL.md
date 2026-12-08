@@ -3,6 +3,7 @@
 **Atualizado em:** 08/12/2026
 **Estado em produção:** v0.46 — critérios v3 (regras com contexto) e checagem de coerência do laudo
 **Pronta para publicar:** v0.47 — gravação retomável integrada e tela ligada pedida na hora do toque (branch `feat/gravacao-retomavel-v047`, aguardando aprovação do Marcelo para ir à `main`)
+**App:** https://fala-direito.pages.dev · **GitHub:** https://github.com/marcelomendesnai/fala-direito · **Notion:** https://app.notion.com/p/43040f5d229c81c78783df9c4d7e3f0f
 
 ## Propósito do projeto
 
