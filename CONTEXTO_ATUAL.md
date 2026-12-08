@@ -1,7 +1,8 @@
 # Fala Direito! — Contexto Atual
 
-**Atualizado em:** 30/09/2026
+**Atualizado em:** 08/12/2026
 **Estado em produção:** v0.46 — critérios v3 (regras com contexto) e checagem de coerência do laudo
+**Pronta para publicar:** v0.47 — gravação retomável integrada e tela ligada pedida na hora do toque (branch `feat/gravacao-retomavel-v047`, aguardando aprovação do Marcelo para ir à `main`)
 
 ## Propósito do projeto
 
@@ -161,7 +162,45 @@ O que mudou:
 - **Memória na reavaliação:** usa só sessões anteriores à conversa reavaliada; a reavaliação roda da mais antiga para a mais nova.
 - **ANALYSIS_VERSION v0.46:** ao abrir o app, todo o histórico é reavaliado com os critérios novos (custo: uma chamada ao Mentor por conversa).
 
-Observação: existe no GitHub a branch `feat/gravacao-retomavel-v045` (gravação retomável, 27/08), nunca integrada. Por isso esta versão foi numerada v0.46.
+Observação: existe no GitHub a branch `feat/gravacao-retomavel-v045` (gravação retomável, 27/08), nunca integrada. Por isso esta versão foi numerada v0.46. Integrada na v0.47 (08/12/2026).
+
+## Implementado nesta etapa (v0.45)
+
+- A gravação é salva localmente em pequenos trechos enquanto acontece, em vez de existir apenas na memória temporária da página.
+- Quando o navegador vai para segundo plano ou a tela é bloqueada, o app pausa a sessão e oferece **Retomar gravação**, **Usar o que foi salvo** ou **Descartar**.
+- Se o iPhone encerrar a página, o app recupera a sessão incompleta quando for aberto novamente.
+- Quando o microfone anterior não sobrevive ao bloqueio, a retomada cria uma nova parte ligada à mesma reunião.
+- Gravações com mais de uma parte são transcritas em ordem. A revisão alerta para conferir os locutores perto da retomada, pois o serviço de transcrição pode trocar os rótulos entre arquivos.
+- O áudio local de recuperação é removido depois que todas as partes são transcritas com sucesso ou quando Marcelo escolhe descartar.
+- A proteção retomável foi aplicada às conversas reais. O fluxo de ensaio preserva o comportamento anterior para não correr o risco de misturar ensaio recuperado com histórico oficial.
+- Validação local concluída: armazenamento, ordenação de partes, recuperação após reabertura e finalização do áudio salvo passaram; carregamento da página não apresentou erros. A interrupção real pelo bloqueio do iPhone ainda exige prova no aparelho publicado.
+
+## Implementado nesta etapa (v0.47) — gravação que não se perde
+
+Motivo: em 08/12/2026 o Marcelo gravou uma conversa e a gravação falhou. A v0.45 (gravação retomável) nunca tinha ido ao ar; a produção ainda guardava o áudio só na memória da página.
+
+Causa encontrada para a tela apagar: o iPhone só aceita o pedido de "manter a tela ligada" logo depois de um toque (exigência do WebKit, o motor do Safari). O app fazia esse pedido só depois de esperar a liberação do microfone e o banco local; quando o iPhone mostrava a pergunta do microfone, a janela do toque já tinha passado, o pedido era recusado, a tela apagava e a gravação morria.
+
+O que mudou:
+
+- **Gravação retomável integrada:** a v0.45 foi juntada à v0.46 sem perder nada das duas.
+- **Tela ligada pedida no toque:** o pedido sai no mesmo instante em que o botão Gravar é tocado, antes de esperar microfone e banco. O mesmo já valia para Retomar.
+- **Segunda chance:** se o iPhone soltar a tela ligada durante a gravação, o próximo toque na tela pede de novo.
+- **Sem pedidos duplicados:** toques seguidos não criam várias travas de tela; ao parar ou se a liberação do microfone falhar, a trava é solta.
+- **Aviso atualizado:** quando o iPhone recusa a tela ligada, o aviso diz que a gravação pausa e fica salva (antes dizia que parava).
+
+Teste local (navegador do PC com microfone simulado e com a mesma regra do iPhone de exigir toque recente):
+
+- v0.46: pedido da tela feito 6 s depois do toque, recusado, aviso de bloqueio exibido.
+- v0.47: pedido feito no toque, aceito, tela preta ligada; interrupção simulada pausou e salvou 13 trechos; ao reabrir, "Gravação recuperada" com o tempo certo; Retomar criou a parte 2 com a tela ligada de novo; Parar juntou 2 partes; transcrição das 2 partes em ordem, com o aviso de conferir locutores; áudio local apagado depois.
+- Trava solta à força durante a gravação: um toque pediu de novo e foi aceito.
+- Ainda falta a prova no iPhone de verdade (bloqueio real da tela e retomada).
+
+## Próxima etapa (v0.47)
+
+- Depois de publicada, abrir o app no iPhone, gravar com o Bloqueio Automático no padrão e conferir que a tela não apaga além do tempo normal de bloqueio.
+- No meio de uma gravação, bloquear a tela de propósito, reabrir, tocar em Retomar, parar e conferir a transcrição completa das duas partes.
+- Se aparecer o aviso de bloqueio automático, registrar a versão do iOS: o pedido de tela ligada pode estar sendo recusado por outro motivo.
 
 ## Próxima etapa (v0.46)
 
@@ -171,6 +210,7 @@ Observação: existe no GitHub a branch `feat/gravacao-retomavel-v045` (gravaç�
 
 ## Próxima etapa (anterior)
 
+- Validar a v0.45 no iPhone usando um deploy de prévia: iniciar, bloquear a tela, reabrir, retomar, finalizar e conferir a transcrição completa antes de levar a mudança para a `main`.
 - Abrir ou atualizar a v0.44 e confirmar que conversas já salvas aparecem como `0 enviada(s) agora`.
 - Criar uma preparação real, corrigir pelo menos uma informação no plano e executar um ensaio completo.
 - Confirmar no uso publicado que o ensaio aparece apenas na preparação e não altera os gráficos ou contagens da Evolução.
