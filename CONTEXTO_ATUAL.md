@@ -1,7 +1,7 @@
 # Fala Direito! — Contexto Atual
 
 **Atualizado em:** 08/12/2026
-**Estado em produção:** v0.48 — app inteiro repaginado (visual de app no celular, tela larga no desktop, marca M2Labs), sem mudar o funcionamento (publicada em 08/12/2026, conferida no ar às 08:40). Base de funcionamento: v0.47 (gravação retomável e tela ligada pedida no toque).
+**Estado em produção:** v0.48.1 — correções no iPhone da repaginação v0.48 (publicada em 08/12/2026, conferida no ar às 15:20). A v0.48 repaginou o app inteiro (visual de app no celular, tela larga no desktop, marca M2Labs) sem mudar o funcionamento. Base de funcionamento: v0.47 (gravação retomável e tela ligada pedida no toque).
 **App:** https://fala-direito.pages.dev · **GitHub:** https://github.com/marcelomendesnai/fala-direito · **Notion:** https://app.notion.com/p/43040f5d229c81c78783df9c4d7e3f0f
 
 ## Propósito do projeto
@@ -216,9 +216,23 @@ Teste local (dados fictícios, sem conta real): telas conferidas em 375, 1280 e 
 
 Publicada em 08/12/2026 com aprovação do Marcelo: `main` em `8d01228`; o app no ar é idêntico à `main`, serve `recording-store.js` e o castor, e abriu sem erros no console.
 
-## Próxima etapa (v0.48)
+## Implementado nesta etapa (v0.48.1) — correções no iPhone
 
-- No iPhone: conferir o topo congelado, o menu de baixo sem cobrir o fim das telas, a pinça e o toque duplo sem zoom e a barra de horas na cor do topo.
+Marcelo abriu a v0.48 no iPhone (app instalado na tela inicial) e reprovou: menu de baixo cortado ou sumindo ao rolar, topo deixando o texto aparecer por trás, brilho colorido no fundo ("vinheta"), faixa preta embaixo em todas as telas e castor com quadrado branco. Nada disso aparecia no teste do navegador do computador.
+
+- **Menu de baixo cortado:** o `.app` tinha `overflow: hidden`; no iPhone isso recorta também o menu `position: fixed` que fica dentro dele, na altura em que o `.app` termina (por isso sumia ao rolar). No celular o `.app` passou a `overflow: visible` e o corte lateral ficou no `.wrap` (`overflow-x: hidden`).
+- **Topo e menu sólidos:** fundo `var(--bg)` opaco, sem transparência nem desfoque.
+- **Sem vinheta no celular:** o fundo do `body` ficou liso até 1023px; os brilhos continuam só no desktop.
+- **Faixa preta embaixo:** defeito conhecido do iOS em app instalado com barra de horas `black-translucent` e `viewport-fit=cover`: `100dvh` e `100%` vêm menores que a tela pela altura da barra de horas, e o menu fixo sobe junto. Correção: `@media (display-mode: standalone), (display-mode: fullscreen) { html, body { height: 100vh; } }`. Fonte: github.com/LivingSparks10/ios-pwa-status-bar-gap (testado lá no iOS 18; há relatos de variação no iOS 26). Se a faixa continuar, a saída garantida é trocar a barra de horas para `default`.
+- **Castor:** o arquivo do repositório era a versão sem transparência (1254px, fundo branco); trocado pelo oficial de `_meta\marca_M2Labs\m2labs-castor.png` (512px, cantos transparentes), com `?v=0481` para o iPhone não usar a imagem velha.
+
+Teste local em 375px: menu inteiro com ícones e nomes, topo e menu opacos, fundo liso, castor sem quadrado, nada anda para o lado, splash conferida. A faixa preta e o corte do menu só se provam no iPhone.
+
+Publicada em 08/12/2026 com aprovação do Marcelo: `main` em `3aa3969`; o app no ar é idêntico à `main`.
+
+## Próxima etapa (v0.48.1)
+
+- No iPhone, fechando o app de vez e abrindo pelo ícone: menu de baixo inteiro em qualquer ponto da rolagem, sem faixa preta embaixo, topo congelado e sólido, pinça e toque duplo sem zoom.
 - Seguir valendo a prova da v0.47 abaixo (tela ligada e retomada no iPhone).
 
 ## Próxima etapa (v0.47)
