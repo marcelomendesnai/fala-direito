@@ -2,18 +2,19 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<!-- viewport trava zoom para layout mobile-first previsível -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- viewport trava zoom (comportamento de app) e cobre a área do relógio; topo e menu respeitam as áreas seguras -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e17">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fala direito!">
-<!-- Tipografia premium: Space Grotesk (display/números) + Inter (corpo) -->
+<!-- v0.48: Plus Jakarta Sans em toda a interface (Inter e Space Grotesk proibidas desde 29/11/2026).
+     DM Sans 700 só no wordmark M2Labs e Fraunces itálico só na assinatura, como manda a marca. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@700&family=Fraunces:ital,wght@1,500&display=swap" rel="stylesheet">
 <title>Fala direito!</title>
 <style>
 /* =========================================================================
@@ -25,7 +26,7 @@
    - Marca = gradiente 135deg violeta #7c5cff -> ciano #22d3ee.
    - Acertos = menta #2ee6a6 | Erros = coral #ff5d73 | Reflexão = âmbar #ffb24d.
    - Superfícies em "glass" (branco translúcido + borda sutil + blur).
-   - Fonte: Space Grotesk (display) + Inter (corpo). tabular-nums nos números.
+   - Fonte (v0.48): Plus Jakarta Sans em tudo; DM Sans só no wordmark M2Labs. tabular-nums nos números.
 
    ARQUITETURA (PRD jun/2026):
    - Frontend = Cloudflare Pages. Backend = Pages Function /api/analyze (cofre/Worker).
@@ -75,8 +76,9 @@
   --r-md: 12px;
   --r-pill: 999px;
 
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', -apple-system, system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-marca: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
 }
 
 /* A viewport fica fixa; somente o conteúdo interno rola. Isso elimina o
@@ -287,7 +289,6 @@ body {
 .resume-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .resume-actions button { flex: 1 1 150px; }
 
-.footer { font-family: var(--font-display); text-align: center; color: var(--text-dim); font-size: 7.5pt; padding: 18px 0 4px; letter-spacing: 1.5px; }
 
 .rigor { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; }
 .rigor-lbl { font-family: var(--font-display); font-size: 7pt; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-dim); }
@@ -333,16 +334,10 @@ body {
 .turn-spk { flex: 0 0 auto; background: rgba(124,92,255,0.16); color: #c3b6ff; border: 1px solid rgba(124,92,255,0.3); border-radius: var(--r-pill); font-family: var(--font-display); font-size: 7.5pt; font-weight: 600; padding: 3px 10px; cursor: pointer; }
 .turn-txt { font-size: 9pt; color: var(--text); line-height: 1.5; }
 .regra-txt { font-size: 7.5pt; color: var(--text-dim); font-style: italic; margin: 2px 0 6px; }
-.m2-assinatura { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
-.m2-sig { display: inline-flex; align-items: center; gap: 7px; }
-.m2-word { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 11pt; letter-spacing: .3px; color: #e6d9c2; text-transform: none; }
-.m2-2 { color: #cfa274; }
-.m2-sign { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 8pt; color: var(--text-soft); margin-top: 3px; text-transform: none; letter-spacing: 0; }
-.m2-ver { font-size: 7.5pt; color: var(--text-dim); }
 #splash { position: fixed; inset: 0; z-index: 200; background: #FAF6EF; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: splashOut .6s ease 2.6s forwards; }
-#splash .sp-word { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 30pt; color: #2D2A26; letter-spacing: .5px; margin-top: 16px; }
+#splash .sp-word { font-family: var(--font-marca); font-weight: 700; font-size: 30pt; color: #2D2A26; letter-spacing: .5px; margin-top: 16px; }
 #splash .sp-2 { color: #A0673C; }
-#splash .sp-sign { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 12pt; color: #7E5230; margin-top: 8px; }
+#splash .sp-sign { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 12pt; color: #7E5230; margin-top: 8px; }
 #splash .sp-castor { border-radius: 50%; }
 #splash .sp-app { font-family: var(--font-display); font-size: 8pt; color: #a08b6e; margin-top: 20px; letter-spacing: 1.5px; text-transform: uppercase; }
 @keyframes splashOut { to { opacity: 0; visibility: hidden; } }
@@ -467,7 +462,7 @@ body {
   .health-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (min-width: 980px) {
+@media (min-width: 1024px) {
   body { padding: 34px; }
   .wrap { max-width: 1240px; }
   .app { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 720px; }
@@ -488,15 +483,310 @@ body {
   .library-source { min-height: 320px; }
   .chat-msgs { max-height: 58vh; }
 }
+
+/* =========================================================================
+   v0.48 REPAGINAÇÃO (refino do "Aurora Noir", identidade aprovada do app)
+   Regras aplicadas: medidas de app (texto 16px, apoio 14px, rótulo 12px no
+   mínimo, toque de 44px), COMPORTAMENTO DE APP NO CELULAR (topo congelado,
+   menu de baixo com área segura, sem zoom) e TELA LARGA (a partir de 1024px
+   o app usa até min(1680px, 96vw); a tela de gravar ganha palco + painel).
+   Só camada visual: nenhum id, cálculo, chamada ou chave local mudou.
+   ========================================================================= */
+:root {
+  --topo: #0a0e17;                 /* igual à theme-color: barra de horas na cor do topo */
+  --fs-texto: 16px; --fs-apoio: 14px; --fs-rotulo: 12px;
+  --toque: 44px;
+  --menu-h: 64px;                  /* altura da barra de baixo, sem a área segura */
+}
+body { font-size: var(--fs-texto); line-height: 1.55; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+
+/* Topo, marca e menu: base (celular) */
+.header .tag { font-size: var(--fs-rotulo); letter-spacing: 1.4px; padding: 3px 10px; margin: 0; }
+.header h1 { font-weight: 800; letter-spacing: -0.6px; }
+.topo-icone { width: var(--toque); height: var(--toque); border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.topo-icone:active { background: var(--surface-2); }
+.desktop-nav button { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); cursor: pointer; }
+.desktop-nav button.on svg { color: var(--cyan); }
+.lbl-curto { display: none; }
+
+/* Tela de gravar: palco + painel da sessão */
+.recorder { text-align: center; padding: 0; }
+.rec-palco { padding: 12px 0 8px; }
+.timer { font-weight: 700; letter-spacing: -1.5px; font-size: 64px; line-height: 1; margin-bottom: 26px; }
+.rec-btn { width: 156px; height: 156px; font-size: var(--fs-apoio); font-weight: 700; gap: 6px; }
+.rec-btn .icon { font-size: 34px; }
+.hint { font-size: 15px; margin-top: 18px; }
+.aviso, .resume-panel { text-align: left; font-size: var(--fs-apoio); line-height: 1.5; margin: 18px auto 0; max-width: 560px; width: 100%; }
+.resume-title { font-size: 16px; }
+.resume-copy { font-size: var(--fs-apoio); }
+.resume-actions button { min-height: var(--toque); font-size: 15px; }
+.rec-painel { margin: 18px auto 0; max-width: 560px; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px; display: grid; gap: 14px; }
+.painel-titulo { font-size: var(--fs-rotulo); font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--text-dim); }
+.rigor { justify-content: space-between; margin: 0; gap: 12px; }
+.rigor-lbl { font-size: var(--fs-rotulo); }
+.seg { padding: 3px; }
+.seg button { min-height: var(--toque); padding: 0 16px; font-size: var(--fs-apoio); }
+#dicaVoz { margin: 0; font-size: var(--fs-apoio); color: var(--text-soft); }
+.discreto-btn { margin: 0; width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--text-soft); border-radius: var(--r-md); }
+.db-status { margin: 0; max-width: none; font-size: 13px; text-align: left; }
+.btn-sec { font-size: 15px; min-height: var(--toque); }
+.btn-ghost { font-size: 15px; min-height: var(--toque); }
+
+/* Rodapé oficial M2Labs (componente drop-in, variante escura) */
+.m2-sig { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 16px 22px; text-align: center; }
+.m2-sig .m2-app { font-family: var(--font-display); font-size: var(--fs-rotulo); font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #7d7058; margin-bottom: 6px; }
+.m2-sig .m2-app .sep { margin: 0 6px; opacity: .6; }
+.m2-sig .m2-line { width: 46px; height: 1px; background: rgba(225,207,178,.25); margin-bottom: 10px; }
+.m2-sig .m2-castor { width: 40px; height: 40px; display: block; }
+.m2-sig .m2-word { font-family: var(--font-marca); font-weight: 700; font-size: 20px; letter-spacing: -.4px; color: #E6D9C2; }
+.m2-sig .m2-word b { color: #CFA274; font-weight: 700; }
+.m2-sig .m2-sign { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 12.5px; color: #B7A98F; }
+
+/* ---- Celular e tablet (até 1023px): app de verdade, sem cartão flutuante ---- */
+@media (max-width: 1023px) {
+  body { padding: 0; }
+  .wrap { max-width: none; padding-bottom: calc(var(--menu-h) + env(safe-area-inset-bottom) + 8px); }
+  .app { border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: clip; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;
+    padding: calc(env(safe-area-inset-top) + 10px) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+    background: rgba(10,14,23,0.96); border-bottom: 1px solid var(--border); } /* sem backdrop-filter: ele prenderia o menu fixo dentro do topo */
+  .header::after { display: none; }
+  .marca { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 10px; min-width: 0; }
+  .header h1 { font-size: 22px; }
+  .header p { display: none; }
+  .body { padding: 20px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); }
+  /* Barra de baixo: 5 telas; Saúde fica no ícone do topo */
+  .desktop-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 6px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    background: rgba(10,14,23,0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-top: 1px solid var(--border); }
+  .desktop-nav button { flex-direction: column; justify-content: center; gap: 3px; min-height: 52px; padding: 4px 2px; border: 0; background: transparent; color: var(--text-dim); font-size: var(--fs-rotulo); font-weight: 600; border-radius: var(--r-md); }
+  .desktop-nav button.on { color: var(--text); }
+  .desktop-nav button[data-tela="saude"] { display: none; }
+  .lbl-longo { display: none; }
+  .lbl-curto { display: block; white-space: nowrap; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .body { padding: 28px 24px 12px; }
+  .header p { display: none; }
+}
+
+/* ---- Desktop (1024px+): coluna lateral + área larga ---- */
+@media (min-width: 1024px) {
+  body { padding: 24px; }
+  .wrap { max-width: min(1680px, 96vw); }
+  .app { display: grid; grid-template-columns: 272px minmax(0, 1fr); min-height: calc(100dvh - 48px - 170px); }
+  .header { text-align: left; padding: 30px 22px; border-right: 1px solid var(--border); display: block; }
+  .header::after { display: none; }
+  .header .tag { margin-bottom: 14px; }
+  .header h1 { font-size: 30px; }
+  .header p { font-size: var(--fs-apoio); line-height: 1.55; margin-top: 8px; }
+  .topo-icone { display: none; }
+  .desktop-nav { display: flex; flex-direction: column; gap: 4px; margin-top: 30px; }
+  .desktop-nav button { width: 100%; min-height: var(--toque); padding: 10px 12px; font-size: 15px; font-weight: 600; border: 1px solid transparent; border-radius: var(--r-md); color: var(--text-soft); background: transparent; text-align: left; }
+  .desktop-nav button:hover, .desktop-nav button.on { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+  .desktop-nav button.on { box-shadow: inset 3px 0 0 var(--cyan); }
+  .body { padding: 32px 36px 36px; }
+  /* Tela de gravar: palco à esquerda, painel da sessão à direita */
+  .recorder:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); gap: 32px; align-items: start; max-width: none; margin: 0; }
+  .rec-palco { min-height: min(640px, calc(100dvh - 300px)); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px 40px; border: 1px solid var(--border); border-radius: var(--r-xl); background: radial-gradient(600px 320px at 50% 30%, rgba(124,92,255,0.10), transparent 70%), rgba(255,255,255,0.02); }
+  .timer { font-size: 88px; }
+  .rec-btn { width: 184px; height: 184px; font-size: 15px; }
+  .rec-btn .icon { font-size: 40px; }
+  .rec-painel { margin: 0; max-width: none; position: sticky; top: 0; padding: 20px; }
+}
+/* =========================================================================
+   v0.48 DEMAIS TELAS: mesma linguagem da tela de gravar.
+   Título de tela à esquerda; texto 16px, apoio 14-15px, rótulo 12px no mínimo;
+   campos com 16px (assim o iPhone não dá zoom ao tocar); toques de 44px.
+   No desktop as listas viram grade para usar a largura, e o texto corrido
+   fica numa coluna legível (até 72 caracteres).
+   ========================================================================= */
+/* Botão de gravar: ícone de linha com o degradê da marca; parado mostra só o ícone */
+.rec-btn .icon { background: none; display: flex; }
+.rec-btn .icon svg { width: 52px; height: 52px; stroke: url(#gradMarca); stroke-width: 1.5; }
+.rec-btn.gravando .icon svg, .rec-btn.gravando .icon svg * { stroke: url(#gradRec); }
+.rec-btn:has(#recLabel:not(:empty)) .icon svg { width: 40px; height: 40px; }
+
+/* Cabeçalho de cada tela */
+.ctx-titulo { font-size: 24px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.2; text-align: left; }
+.ctx-sub { font-size: 15px; line-height: 1.55; text-align: left; margin: 8px 0 20px; max-width: 72ch; }
+.sec-h { font-size: var(--fs-rotulo); font-weight: 700; letter-spacing: 1.6px; margin: 28px 0 12px; }
+.acoes { margin-top: 28px; }
+.ctx-acoes { flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.ctx-acoes > button { flex: 1 1 160px; max-width: 340px; }
+.ctx-status { font-size: 13px; min-height: 18px; margin-top: 12px; }
+
+/* Botões: principal em degradê, secundário com fundo leve para parecer tocável */
+.btn-sec, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: var(--r-pill); line-height: 1.25; }
+.btn-ghost { color: var(--text); background: var(--surface); }
+.btn-ghost:active { background: var(--surface-2); }
+.btn-ghost svg { width: 20px; height: 20px; }
+
+/* Campos de texto: 16px para o iPhone não ampliar a tela */
+.ctx-text { font-size: 16px; padding: 14px 16px; min-height: 140px; border-radius: var(--r-lg); }
+.library-title { min-height: 0; }
+.chat-in { font-size: 16px; min-height: var(--toque); }
+.gate-input { font-size: 16px; min-height: 48px; }
+.prep-field textarea, .prep-field input { font-size: 16px; }
+
+/* Contexto da conversa */
+.pessoas { flex-wrap: nowrap; justify-content: space-between; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 10px 12px 10px 16px; margin-top: 0; }
+.pessoas .rigor-lbl { flex: 1 1 auto; min-width: 0; font-size: var(--fs-apoio); text-transform: none; letter-spacing: 0; color: var(--text-soft); }
+.step-btn { width: var(--toque); height: var(--toque); display: inline-flex; align-items: center; justify-content: center; font-size: 22px; background: var(--surface-2); }
+.step-num { font-size: 22px; min-width: 32px; }
+
+/* Revisar transcrição: rótulo do locutor com área de toque de 44px */
+.turn { gap: 10px; padding: 12px 0; }
+.turn-txt { font-size: 15px; line-height: 1.55; }
+.turn-spk { position: relative; font-size: var(--fs-rotulo); min-height: 32px; padding: 0 12px; }
+.turn-spk::after { content: ""; position: absolute; inset: -6px -4px; }
+
+/* Regras */
+#regrasLista { display: grid; gap: 10px; }
+.regra-item { margin: 0; padding: 14px 16px; border-radius: var(--r-lg); }
+.regra-item .cod { font-size: 13px; }
+.regra-item .txt { font-size: 15px; line-height: 1.5; margin-top: 4px; }
+.regra-det { font-size: var(--fs-apoio); }
+.err-badge { font-size: var(--fs-rotulo); padding: 3px 10px; }
+
+/* Biblioteca */
+.library-guard { font-size: var(--fs-apoio); line-height: 1.5; }
+.library-card { padding: 16px; }
+.library-card .lib-title { font-size: 17px; font-weight: 700; }
+.library-card .lib-lesson { font-size: 15px; line-height: 1.55; }
+.library-card .lib-evidence { font-size: var(--fs-apoio); }
+.library-card .lib-meta, .lib-fila-status { font-size: 13px; }
+.lib-proposta { font-size: var(--fs-apoio); }
+.lib-fila .btn-ghost { padding: 0 16px; font-size: var(--fs-apoio); }
+.decision, .status { font-size: var(--fs-rotulo); }
+.resumo-box { font-size: 15px; border-radius: var(--r-lg); }
+
+/* Preparar e treinar */
+.prep-hero, .prep-field { border-radius: var(--r-lg); }
+.prep-field { padding: 14px 16px; }
+.prep-field label { font-size: var(--fs-rotulo); font-weight: 700; }
+.prep-objection { font-size: var(--fs-apoio); }
+.prep-saved button { min-height: var(--toque); font-size: 15px; padding: 12px 16px; border-radius: var(--r-lg); }
+.prep-banner { font-size: var(--fs-apoio); }
+.practice-compare { font-size: 15px; }
+.practice-score { font-size: 28px; }
+.practice-step { font-size: var(--fs-apoio); }
+
+/* Saúde do sistema */
+.health-card { padding: 14px 16px; border-radius: var(--r-lg); }
+.health-name { font-size: 16px; }
+.health-detail { font-size: 13px; }
+.health-latency { font-size: var(--fs-rotulo); }
+.health-summary { font-size: var(--fs-apoio); }
+
+/* Conversa com o mentor */
+.chat-msg { font-size: 15px; padding: 11px 14px; border-radius: 16px; }
+.chat-row .btn-sec { flex: 0 0 auto; }
+#tela-chat .ctx-titulo { margin-bottom: 16px; }
+
+/* Processando */
+.processando { padding: 72px 16px; }
+.spinner { width: 56px; height: 56px; }
+.processando .passo { font-size: 18px; }
+.processando .sub { font-size: var(--fs-apoio); margin-top: 6px; }
+
+/* Laudo */
+.resultado-eyebrow { font-size: var(--fs-rotulo); font-weight: 700; }
+.resultado-titulo { font-size: 26px; font-weight: 800; letter-spacing: -0.4px; }
+#resumoTexto { font-size: 16px; }
+.placar .kpi { padding: 16px 8px; }
+.placar .kpi .num { font-size: 34px; font-weight: 700; }
+.placar .kpi .lbl { font-size: var(--fs-rotulo); letter-spacing: 1px; line-height: 1.3; }
+.macro-card { padding: 16px; }
+.macro-card .macro-kicker { font-size: var(--fs-rotulo); }
+.macro-card .macro-title { font-size: 17px; font-weight: 700; }
+.macro-card .macro-text { font-size: 15px; }
+.macro-card .macro-evidence { font-size: var(--fs-apoio); }
+.metricas .m, .contagem { font-size: 13px; padding: 6px 14px; }
+.item { padding: 16px 18px; border-radius: var(--r-lg); }
+.item .titulo { font-size: 16px; }
+.pill { font-size: var(--fs-rotulo); padding: 3px 10px; }
+.item .trecho { font-size: 15px; padding: 10px 14px; }
+.item .comentario, .item .reescrita { font-size: 15px; line-height: 1.55; }
+.item .impacto { font-size: var(--fs-apoio); }
+.regra-txt { font-size: 13px; }
+.reflexao { font-size: 15px; padding: 14px 16px; }
+.reflexao .t { font-size: var(--fs-apoio); }
+.plano-card .plano-foco { font-size: 18px; font-weight: 700; }
+.plano-card .plano-row { font-size: 15px; }
+.padrao-evidencias { font-size: var(--fs-apoio); }
+.report-failure p { font-size: 15px; }
+.acoes-laudo { display: flex; flex-direction: column; gap: 12px; max-width: 560px; margin: 32px auto 0; }
+.acoes-laudo > .btn-sec { width: 100%; min-height: 52px; font-size: 16px; }
+.acoes-grade { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.acoes-grade .btn-ghost { width: 100%; }
+
+/* Evolução */
+.hist-trend { height: 102px; padding: 14px; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); }
+.bar { width: 8px; }
+#histLista { display: grid; gap: 10px; }
+#histLista > p { grid-column: 1 / -1; }
+.hist-card { margin: 0; padding: 14px 16px; border-radius: var(--r-lg); }
+.hist-ident { flex-direction: column; align-items: flex-start; gap: 2px; }  /* data em cima, título embaixo: o título não some na grade */
+.hist-data { font-size: 13px; }
+.hist-title { font-size: 16px; font-weight: 700; }
+.hist-top .m { font-size: 13px; color: var(--text-soft); white-space: nowrap; }
+.hist-ok { color: var(--ok); }
+.hist-er { color: var(--erro); }
+.hist-meta { font-size: 13px; }
+.hist-acoes button { position: relative; min-height: 36px; padding: 0 14px; font-size: 13px; color: var(--text-soft); }
+.hist-acoes button::after { content: ""; position: absolute; inset: -4px 0; }  /* área de toque de 44px */
+
+/* Senha de entrada */
+.gate-card { max-width: 360px; padding: 32px 24px; background: #111726; }
+.gate-title { font-size: 28px; font-weight: 800; }
+.gate-sub { font-size: 15px; }
+.gate-err { font-size: var(--fs-apoio); }
+
+#regrasLista > *, #histLista > *, .library-list > *, .prep-saved > * { min-width: 0; } /* item de grade não estica com título longo */
+@media (max-width: 767px) {
+  .hist-top { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .hist-ident { width: 100%; }
+  .hist-title { max-width: 100%; }
+}
+@media (min-width: 768px) {
+  .acoes-grade { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .ctx-titulo { font-size: 30px; }
+  .resultado-titulo { font-size: 30px; }
+  #tela-historico, #tela-regras, #tela-saude, #tela-resultado { max-width: 1280px; margin: 0 auto; }
+  #tela-biblioteca, #tela-preparar { max-width: 1080px; margin: 0 auto; }
+  #tela-contexto, #tela-revisao, #tela-chat { max-width: 860px; margin: 0 auto; }
+  .library-form, .prep-shell { max-width: none; }
+  .acoes-laudo { max-width: 760px; }
+}
+@media (min-width: 1280px) {
+  #regrasLista, #histLista, .library-list, .prep-saved { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* cartões da mesma linha com a mesma altura */
+  .health-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+button, input, select, textarea { font-family: inherit; } /* botões não herdam a fonte sozinhos: sem isso caem em Arial (proibida) */
+/* Sem barra de rolagem visível (pedido de 08/12): a tela continua rolando com o dedo, a roda do mouse e o teclado */
+.wrap, .chat-msgs { scrollbar-width: none; -ms-overflow-style: none; }
+.wrap::-webkit-scrollbar, .chat-msgs::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#recLabel:empty { display: none; } /* parado: só o ícone, sem texto (pedido de 08/12) */
 </style>
+<!-- Comportamento de app no celular (instrucao_projetos.md): sem zoom em 3 peças (viewport, touch-action, gesto bloqueado), sem esticar, sem andar para o lado -->
+<style id="app-comportamento">
+  html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media (max-width: 767px) { html, body { overscroll-behavior: none; overflow-x: clip; } }
+</style>
+<script>["gesturestart", "gesturechange"].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); });</script>
 </head>
 <body>
 <div id="splash">
   <img class="sp-castor" src="m2labs-castor.png" alt="M2Labs" width="108" height="108">
   <div class="sp-word">M<span class="sp-2">2</span>Labs</div>
   <div class="sp-sign">por Marcelo Mendes</div>
-  <div class="sp-app">Fala direito! · v0.47</div>
+  <div class="sp-app">Fala direito! · v0.48</div>
 </div>
+<svg class="defs-grad" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><defs><linearGradient id="gradMarca" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="gradRec" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#ff8a9b"/><stop offset="1" stop-color="#ff2d55"/></linearGradient></defs></svg>
 <div class="wrap">
   <div id="gate" class="gate hidden">
     <div class="gate-card">
@@ -509,59 +799,77 @@ body {
   </div>
   <div class="app">
 
+    <!-- v0.48: no celular este bloco vira o topo congelado e o menu vira a barra de baixo;
+         no desktop (1024px+) é a coluna lateral. A classe desktop-nav e os data-tela ficam: o JS usa. -->
     <div class="header">
-      <span class="tag">Fase 1 · MVP</span>
-      <h1>Fala direito<span class="bang">!</span></h1>
-      <p>Grave a conversa. O Mentor avalia sua fala contra suas próprias regras.</p>
+      <div class="marca">
+        <span class="tag">Fase 1 · MVP</span>
+        <h1>Fala direito<span class="bang">!</span></h1>
+        <p>Grave a conversa. O Mentor avalia sua fala contra suas próprias regras.</p>
+      </div>
+      <button type="button" class="topo-icone" data-ir="saude" aria-label="Saúde do sistema">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>
+      </button>
       <nav class="desktop-nav" aria-label="Navegação principal">
-        <button type="button" data-tela="gravador">◉ Gravar conversa</button>
-        <button type="button" data-tela="preparar">◇ Preparar e treinar</button>
-        <button type="button" data-tela="historico">↗ Evolução</button>
-        <button type="button" data-tela="regras">☷ Regras e treino</button>
-        <button type="button" data-tela="biblioteca">▣ Biblioteca</button>
-        <button type="button" data-tela="saude">◈ Saúde do sistema</button>
+        <button type="button" data-tela="gravador" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="lbl-longo">Gravar conversa</span><span class="lbl-curto">Gravar</span></button>
+        <button type="button" data-tela="preparar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6M16 4h4v4"/></svg><span class="lbl-longo">Preparar e treinar</span><span class="lbl-curto">Preparar</span></button>
+        <button type="button" data-tela="historico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span class="lbl-longo">Evolução</span><span class="lbl-curto">Evolução</span></button>
+        <button type="button" data-tela="regras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><span class="lbl-longo">Regras e treino</span><span class="lbl-curto">Regras</span></button>
+        <button type="button" data-tela="biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 4.5l3.8 1 -3.6 14.4 -3.8-1z"/></svg><span class="lbl-longo">Biblioteca</span><span class="lbl-curto">Biblioteca</span></button>
+        <button type="button" data-tela="saude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span class="lbl-longo">Saúde do sistema</span><span class="lbl-curto">Saúde</span></button>
       </nav>
     </div>
 
     <div class="body">
 
+      <!-- v0.48: palco (tempo + botão + avisos) e, ao lado no desktop, o painel da sessão (rigor, tela preta, banco).
+           Todos os id continuam: o JS depende deles. -->
       <div id="tela-gravador" class="recorder">
-        <div id="treinoBanner" class="prep-banner hidden">Ensaio ativo. Esta gravação não altera suas médias.</div>
-        <div class="timer" id="timer">00:00</div>
-        <div class="rec-wrap" id="recWrap">
-          <button class="rec-btn" id="btnRec">
-            <span class="icon" id="recIcon">◎</span>
-            <span id="recLabel">GPS ativo</span>
-          </button>
-        </div>
-        <div class="hint" id="hint">Toque para ativar.</div>
-        <div class="rigor" id="rigor">
-          <span class="rigor-lbl">Rigor</span>
-          <div class="seg">
-            <button data-r="brando">Brando</button>
-            <button data-r="medio">Médio</button>
-            <button data-r="rigido">Rígido</button>
+        <div class="rec-palco">
+          <div id="treinoBanner" class="prep-banner hidden">Ensaio ativo. Esta gravação não altera suas médias.</div>
+          <div class="timer" id="timer">00:00</div>
+          <div class="rec-wrap" id="recWrap">
+            <button class="rec-btn" id="btnRec">
+              <span class="icon" id="recIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+              <span id="recLabel"></span>
+            </button>
+          </div>
+          <div class="hint" id="hint">Toque para ativar.</div>
+          <div class="aviso hidden" id="avisoMic">
+            <b>Microfone bloqueado.</b> Libere o acesso ao microfone no navegador. A gravação só funciona no site publicado (HTTPS), não abrindo o arquivo direto.
+          </div>
+          <div id="resumePanel" class="resume-panel hidden">
+            <div class="resume-title" id="resumeTitle">Gravação pausada</div>
+            <div class="resume-copy" id="resumeCopy">O áudio capturado até aqui está salvo neste aparelho.</div>
+            <div class="resume-actions">
+              <button id="btnRetomarGravacao" class="btn-sec" type="button">Retomar gravação</button>
+              <button id="btnUsarGravacao" class="btn-ghost" type="button">Usar o que foi salvo</button>
+              <button id="btnDescartarGravacao" class="btn-ghost" type="button">Descartar</button>
+            </div>
           </div>
         </div>
-        <div class="hint" id="dicaVoz" style="margin-top:10px;">Ao parar, você informa as pessoas e o contexto.</div>
-        <button id="btnDiscreto" class="discreto-btn">Tela preta (modo discreto)</button>
-        <button id="btnHist" class="discreto-btn" style="margin-left:8px;">📈 Evolução</button>
-        <button id="btnRegras" class="discreto-btn" style="margin-left:8px;">📜 Regras</button>
-        <button id="btnBiblioteca" class="discreto-btn" style="margin-left:8px;">▣ Biblioteca</button>
-        <button id="btnPreparar" class="discreto-btn" style="margin-left:8px;">◇ Preparar e treinar</button>
-        <button id="btnSaude" class="discreto-btn" style="margin-left:8px;">◈ Saúde</button>
-        <div id="dbStatus" class="db-status">Histórico: aguardando conexão com o banco.</div>
-        <div class="aviso hidden" id="avisoMic">
-          <b>Microfone bloqueado.</b> Libere o acesso ao microfone no navegador. A gravação só funciona no site publicado (HTTPS), não abrindo o arquivo direto.
-        </div>
-        <div id="resumePanel" class="resume-panel hidden">
-          <div class="resume-title" id="resumeTitle">Gravação pausada</div>
-          <div class="resume-copy" id="resumeCopy">O áudio capturado até aqui está salvo neste aparelho.</div>
-          <div class="resume-actions">
-            <button id="btnRetomarGravacao" class="btn-sec" type="button">Retomar gravação</button>
-            <button id="btnUsarGravacao" class="btn-ghost" type="button">Usar o que foi salvo</button>
-            <button id="btnDescartarGravacao" class="btn-ghost" type="button">Descartar</button>
+        <div class="rec-painel">
+          <div class="painel-titulo">Sessão</div>
+          <div class="rigor" id="rigor">
+            <span class="rigor-lbl">Rigor</span>
+            <div class="seg">
+              <button data-r="brando">Brando</button>
+              <button data-r="medio">Médio</button>
+              <button data-r="rigido">Rígido</button>
+            </div>
           </div>
+          <div class="hint" id="dicaVoz">Ao parar, você informa as pessoas e o contexto.</div>
+          <button id="btnDiscreto" class="discreto-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c5 0 9 4.5 10 6a17 17 0 0 1-3.2 3.6M6.6 6.6A17 17 0 0 0 2 12c1 1.5 5 6 10 6a9.6 9.6 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>Tela preta (modo discreto)</button>
+          <div id="dbStatus" class="db-status">Histórico: aguardando conexão com o banco.</div>
+        </div>
+        <!-- Atalhos antigos: o menu (barra de baixo no celular, coluna no desktop) já leva a essas telas.
+             Ficam no HTML, ocultos, porque o JS liga eventos neles. -->
+        <div class="atalhos-legado" hidden>
+          <button id="btnHist" type="button">Evolução</button>
+          <button id="btnRegras" type="button">Regras</button>
+          <button id="btnBiblioteca" type="button">Biblioteca</button>
+          <button id="btnPreparar" type="button">Preparar e treinar</button>
+          <button id="btnSaude" type="button">Saúde</button>
         </div>
       </div>
 
@@ -576,7 +884,7 @@ body {
         </div>
         <textarea id="ctxText" class="ctx-text" placeholder="Ex: Sou eu cobrando o prazo do fornecedor João. Foi uma conversa tensa, ele estava na defensiva."></textarea>
         <div class="ctx-acoes">
-          <button id="btnDitar" class="btn-ghost"><span id="ditarLbl">🎤 Ditar</span></button>
+          <button id="btnDitar" class="btn-ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="ditarLbl">Ditar</span></button>
         </div>
         <div class="ctx-acoes">
           <button id="btnRevisar" class="btn-ghost">Revisar transcrição</button>
@@ -596,7 +904,7 @@ body {
         <div class="ctx-titulo">Suas 14 regras</div>
         <p class="ctx-sub">Revise antes da reunião. O número à direita é quantas vezes você quebrou cada regra no histórico — seus pontos a treinar.</p>
         <div id="regrasLista"></div>
-        <div class="acoes"><button class="btn-sec" id="btnRegrasVoltar">Voltar</button></div>
+        <div class="acoes"><button class="btn-ghost" id="btnRegrasVoltar">Voltar</button></div>
       </div>
 
       <div id="tela-biblioteca" class="hidden">
@@ -706,13 +1014,15 @@ body {
         </div>
         </div>
 
-        <div class="acoes">
+        <div class="acoes acoes-laudo">
           <button class="btn-sec" id="btnNova">Nova gravação</button>
-          <div style="margin-top:10px;"><button class="btn-ghost" id="btnCopiarTranscricao">📋 Copiar transcrição</button></div>
-          <div style="margin-top:10px;"><button class="btn-ghost" id="btnChat">💬 Conversar com o mentor</button></div>
-          <div style="margin-top:10px;"><button class="btn-ghost" id="btnCorrigir">✏️ Corrigir contexto e reanalisar</button></div>
-          <div style="margin-top:10px;"><button class="btn-ghost" id="btnHist2">📈 Ver evolução</button></div>
-          <div id="acaoVoltarPrep" class="hidden" style="margin-top:10px;"><button class="btn-ghost" id="btnVoltarPrep">◇ Voltar ao plano</button></div>
+          <div class="acoes-grade">
+            <button class="btn-ghost" id="btnChat">Conversar com o mentor</button>
+            <button class="btn-ghost" id="btnCorrigir">Corrigir contexto e reanalisar</button>
+            <button class="btn-ghost" id="btnCopiarTranscricao">Copiar transcrição</button>
+            <button class="btn-ghost" id="btnHist2">Ver evolução</button>
+            <div id="acaoVoltarPrep" class="hidden"><button class="btn-ghost" id="btnVoltarPrep">Voltar ao plano</button></div>
+          </div>
         </div>
       </div>
 
@@ -722,23 +1032,21 @@ body {
         <div class="hist-trend" id="histTrend"></div>
         <div id="histLista"></div>
         <div class="acoes">
-          <button class="btn-sec" id="btnHistVoltar">Voltar</button>
+          <button class="btn-ghost" id="btnHistVoltar">Voltar</button>
           <div style="margin-top:10px;"><button class="btn-ghost" id="btnHistLimpar">Limpar histórico</button></div>
         </div>
       </div>
 
     </div>
   </div>
-  <div class="footer">
-    <div class="m2-ver">FALA DIREITO! · FASE 1 · v0.47</div>
-    <div class="m2-assinatura">
-    <div class="m2-sig">
-      <svg width="26" height="26" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="M2Labs"><circle cx="100" cy="100" r="92" fill="#F1E5D2" stroke="#E1CFB2" stroke-width="3"/><circle cx="71" cy="60" r="20" fill="#7E5230"/><circle cx="129" cy="60" r="20" fill="#7E5230"/><circle cx="71" cy="63" r="9" fill="#BC8E60"/><circle cx="129" cy="63" r="9" fill="#BC8E60"/><ellipse cx="100" cy="98" rx="64" ry="58" fill="#9A6638"/><path d="M47 70 Q100 35 153 70" fill="none" stroke="#85562D" stroke-width="4" stroke-linecap="round" opacity="0.5"/><ellipse cx="100" cy="128" rx="44" ry="33" fill="#CFA274"/><circle cx="76" cy="82" r="9" fill="#2B1C10"/><circle cx="124" cy="82" r="9" fill="#2B1C10"/><circle cx="79" cy="79" r="2.6" fill="#FFFFFF"/><circle cx="127" cy="79" r="2.6" fill="#FFFFFF"/><ellipse cx="100" cy="110" rx="13" ry="9" fill="#3A2415"/><rect x="91" y="120" width="8" height="23" rx="2.5" fill="#FFFDF6" stroke="#DBCDB0" stroke-width="1"/><rect x="101" y="120" width="8" height="23" rx="2.5" fill="#FFFDF6" stroke="#DBCDB0" stroke-width="1"/><line x1="64" y1="124" x2="32" y2="116" stroke="#8C6B4A" stroke-width="2" stroke-linecap="round" opacity="0.6"/><line x1="64" y1="132" x2="33" y2="135" stroke="#8C6B4A" stroke-width="2" stroke-linecap="round" opacity="0.6"/><line x1="136" y1="124" x2="168" y2="116" stroke="#8C6B4A" stroke-width="2" stroke-linecap="round" opacity="0.6"/><line x1="136" y1="132" x2="167" y2="135" stroke="#8C6B4A" stroke-width="2" stroke-linecap="round" opacity="0.6"/></svg>
-      <span class="m2-word">M<span class="m2-2">2</span>Labs</span>
-    </div>
+  <!-- v0.48: rodapé oficial M2Labs (componente drop-in, variante fundo escuro, castor = imagem oficial 40px, sem sombra). -->
+  <footer class="m2-sig m2-dark">
+    <div class="m2-app">Fala direito! <span class="sep">|</span> Fase 1 · v0.48</div>
+    <div class="m2-line"></div>
+    <img class="m2-castor" src="m2labs-castor.png" alt="" width="40" height="40">
+    <div class="m2-word">M<b>2</b>Labs</div>
     <div class="m2-sign">por Marcelo Mendes</div>
-    </div>
-  </div>
+  </footer>
 </div>
 <div id="blackout"></div>
 
@@ -782,6 +1090,12 @@ let persistenceQueue = Promise.resolve();
 let restoredSession = null;
 
 const el = (id) => document.getElementById(id);
+// v0.48: ícones de linha do botão de gravar (parado = microfone, gravando = parar, pausado = retomar)
+const ICONE_REC = {
+  parado: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  gravando: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>',
+  pausado: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10-6.5z"/></svg>',
+};
 setTimeout(() => { const sp = document.getElementById("splash"); if (sp) sp.remove(); }, 3300);
 
 function mostrarTela(nome) {
@@ -862,7 +1176,7 @@ function atualizarVisualGravando() {
   el("resumePanel").classList.add("hidden");
   el("btnRec").classList.add("gravando");
   el("recWrap").classList.add("gravando");
-  el("recIcon").textContent = "◎";
+  el("recIcon").innerHTML = ICONE_REC.gravando;
   el("recLabel").textContent = "Parar";
   el("hint").textContent = "Gravando…";
 }
@@ -874,7 +1188,7 @@ function mostrarRetomada(titulo, texto) {
   el("resumePanel").classList.remove("hidden");
   el("btnRec").classList.remove("gravando");
   el("recWrap").classList.remove("gravando");
-  el("recIcon").textContent = "▶";
+  el("recIcon").innerHTML = ICONE_REC.pausado;
   el("recLabel").textContent = "Retomar";
   el("hint").textContent = "A gravação está pausada.";
   mostrarTela("gravador");
@@ -1061,8 +1375,8 @@ async function pararGravacao() {
 
   el("btnRec").classList.remove("gravando");
   el("recWrap").classList.remove("gravando");
-  el("recIcon").textContent = "◎";
-  el("recLabel").textContent = "GPS ativo";
+  el("recIcon").innerHTML = ICONE_REC.parado;
+  el("recLabel").textContent = "";
   soltarWakeLock();
 }
 
@@ -1226,16 +1540,16 @@ function renderResultado(d) {
   mWrap.innerHTML = "";
   if (d.voce) {
     const via = d.voce.como === "marcador" ? "" : " (auto)";
-    mWrap.innerHTML += `<span class="m">🎙️ você = ${esc(d.voce.locutor)}${via}</span>`;
+    mWrap.innerHTML += `<span class="m">Você = ${esc(d.voce.locutor)}${via}</span>`;
   }
   const sit = d.situacao || {};
   if (sit.tipo || sit.papel) {
-    mWrap.innerHTML += `<span class="m">📍 ${esc([sit.tipo, sit.papel].filter(Boolean).join(" · "))}${sit.fonte === "inferido" ? " (inferido)" : ""}</span>`;
+    mWrap.innerHTML += `<span class="m">${esc([sit.tipo, sit.papel].filter(Boolean).join(" · "))}${sit.fonte === "inferido" ? " (inferido)" : ""}</span>`;
   }
   if (d.metricas) {
     const m = d.metricas;
-    if (m.ritmo_ppm) mWrap.innerHTML += `<span class="m ${zonaRitmo(m.ritmo_ppm).cls}">🏃 ${esc(m.ritmo_ppm)} ppm · ${esc(zonaRitmo(m.ritmo_ppm).txt)}</span>`;
-    if (m.pausas) mWrap.innerHTML += `<span class="m">⏸️ ${esc(m.pausas)}</span>`;
+    if (m.ritmo_ppm) mWrap.innerHTML += `<span class="m ${zonaRitmo(m.ritmo_ppm).cls}">Ritmo ${esc(m.ritmo_ppm)} ppm · ${esc(zonaRitmo(m.ritmo_ppm).txt)}</span>`;
+    if (m.pausas) mWrap.innerHTML += `<span class="m">Pausas: ${esc(m.pausas)}</span>`;
   }
 
   const contagens = d.contagens || {};
@@ -1258,7 +1572,7 @@ function renderResultado(d) {
   bloco.innerHTML = '<div class="sec-h">4. Evidências e ajustes</div>';
   const avisos = Array.isArray(d.avisos) ? d.avisos.filter(Boolean) : [];
   if (avisos.length) {
-    bloco.innerHTML += `<div class="reflexao"><div class="t">🔎 Checagem automática do laudo</div>${avisos.map((a) => esc(a)).join("<br>")}</div>`;
+    bloco.innerHTML += `<div class="reflexao"><div class="t">Checagem automática do laudo</div>${avisos.map((a) => esc(a)).join("<br>")}</div>`;
   }
   if (!itens.length) {
     bloco.innerHTML += '<p class="ctx-sub" style="text-align:left;">Nenhum ajuste comprovado foi listado nesta análise.</p>';
@@ -1276,7 +1590,7 @@ function renderResultado(d) {
             ${pill}
             <span class="titulo">${esc(it.titulo || "Observação")}</span>
           </div>
-          ${REGRAS[it.regra] ? `<div class="regra-txt">📜 ${esc(REGRAS[it.regra])}</div>` : ""}
+          ${REGRAS[it.regra] ? `<div class="regra-txt">${esc(REGRAS[it.regra])}</div>` : ""}
           ${it.trecho ? `<div class="trecho">“${esc(it.trecho)}”</div>` : ""}
           ${it.impacto ? `<div class="impacto"><b>Impacto:</b> ${esc(it.impacto)}</div>` : ""}
           ${it.comentario ? `<div class="comentario">${esc(it.comentario)}</div>` : ""}
@@ -1287,7 +1601,7 @@ function renderResultado(d) {
 
   const refBloco = el("blocoReflexoes");
   const refs = Array.isArray(d.reflexoes) ? d.reflexoes : [];
-  refBloco.innerHTML = refs.length ? '<div class="sec-h">Auto-observação</div>' + refs.map((r) => `<div class="reflexao"><div class="t">🪞 Pergunta para você</div>${esc(r)}</div>`).join("") : "";
+  refBloco.innerHTML = refs.length ? '<div class="sec-h">Auto-observação</div>' + refs.map((r) => `<div class="reflexao"><div class="t">Pergunta para você</div>${esc(r)}</div>`).join("") : "";
 
   const padrao = d.padrao || {};
   const padraoNivel = padrao.nivel || "sem padrão";
@@ -1398,7 +1712,7 @@ async function ditarToggle() {
   if (ditando) {
     ditando = false;
     el("btnDitar").classList.remove("rec");
-    el("ditarLbl").textContent = "🎤 Ditar";
+    el("ditarLbl").textContent = "Ditar";
     if (ctxRec) ctxRec.stop();
     if (ctxStream) ctxStream.getTracks().forEach((t) => t.stop());
     return;
@@ -1412,7 +1726,7 @@ async function ditarToggle() {
   ctxRec.start();
   ditando = true;
   el("btnDitar").classList.add("rec");
-  el("ditarLbl").textContent = "⏹ Parar";
+  el("ditarLbl").textContent = "Parar";
   el("ctxStatus").textContent = "Gravando o contexto…";
 }
 async function transcreverContexto() {
@@ -2031,6 +2345,11 @@ document.querySelectorAll(".desktop-nav [data-tela]").forEach((b) => {
     mostrarTela(tela);
   });
 });
+// v0.48: atalho do topo no celular (ex.: Saúde) apenas aciona o mesmo botão do menu.
+document.querySelectorAll("[data-ir]").forEach((b) => b.addEventListener("click", () => {
+  const alvo = document.querySelector('.desktop-nav [data-tela="' + b.dataset.ir + '"]');
+  if (alvo) alvo.click();
+}));
 
 // ---- conversar com o mentor ----
 function memoriaMentor() {
@@ -2297,7 +2616,7 @@ function renderHistorico() {
     const mul = (h.metricas && h.metricas.hesitacao) || 0;
     const nome = h.nome || "Título em geração";
     const modelo = h.analysis_version === ANALYSIS_VERSION ? "novo modelo" : "aguardando revisão";
-    return `<div class="hist-card" onclick="verLaudo(${i})"><div class="hist-top"><div class="hist-ident"><span class="hist-data">${esc(dt)}</span><span class="hist-title">${esc(nome)}</span></div><span class="m">✅ ${ac(h)} · ⚠️ ${er(h)}</span></div><div class="hist-meta">🏃 ${ritmo} ppm · 🤐 ${mul} muletas · ${modelo} · toque para ver</div><div class="hist-acoes"><button onclick="event.stopPropagation();renomearHist(${i})">✏️ renomear</button><button onclick="event.stopPropagation();apagarHist(${i})">🗑️ apagar</button></div></div>`;
+    return `<div class="hist-card" onclick="verLaudo(${i})"><div class="hist-top"><div class="hist-ident"><span class="hist-data">${esc(dt)}</span><span class="hist-title">${esc(nome)}</span></div><span class="m"><b class="hist-ok">${ac(h)}</b> acertos · <b class="hist-er">${er(h)}</b> erros</span></div><div class="hist-meta">${ritmo} ppm · ${mul} muletas · ${modelo} · toque para ver</div><div class="hist-acoes"><button onclick="event.stopPropagation();renomearHist(${i})">Renomear</button><button onclick="event.stopPropagation();apagarHist(${i})">Apagar</button></div></div>`;
   }).join("");
 }
 function verLaudo(i) {
@@ -2319,12 +2638,12 @@ async function copiarTranscricao() {
   const transcricao = String(ultimaSessao?.turnos || "").trim();
   if (!transcricao) {
     botao.textContent = "Transcrição indisponível";
-    setTimeout(() => { botao.textContent = "📋 Copiar transcrição"; }, 1800);
+    setTimeout(() => { botao.textContent = "Copiar transcrição"; }, 1800);
     return;
   }
   try {
     await navigator.clipboard.writeText(transcricao);
-    botao.textContent = "✅ Transcrição copiada";
+    botao.textContent = "Transcrição copiada";
   } catch (e) {
     const campo = document.createElement("textarea");
     campo.value = transcricao;
@@ -2335,9 +2654,9 @@ async function copiarTranscricao() {
     campo.select();
     const copiou = document.execCommand("copy");
     campo.remove();
-    botao.textContent = copiou ? "✅ Transcrição copiada" : "Não consegui copiar";
+    botao.textContent = copiou ? "Transcrição copiada" : "Não consegui copiar";
   }
-  setTimeout(() => { botao.textContent = "📋 Copiar transcrição"; }, 1800);
+  setTimeout(() => { botao.textContent = "Copiar transcrição"; }, 1800);
 }
 el("btnCopiarTranscricao").addEventListener("click", copiarTranscricao);
 function renomearHist(i) {
@@ -2446,8 +2765,8 @@ async function descartarGravacaoSalva() {
   el("resumePanel").classList.add("hidden");
   el("btnRec").classList.remove("gravando");
   el("recWrap").classList.remove("gravando");
-  el("recIcon").textContent = "◎";
-  el("recLabel").textContent = "GPS ativo";
+  el("recIcon").innerHTML = ICONE_REC.parado;
+  el("recLabel").textContent = "";
   el("hint").textContent = "Toque para ativar.";
   finishingRecording = false;
 }
