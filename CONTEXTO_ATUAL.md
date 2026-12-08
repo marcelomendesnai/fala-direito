@@ -1,8 +1,7 @@
 # Fala Direito! — Contexto Atual
 
 **Atualizado em:** 08/12/2026
-**Estado em produção:** v0.46 — critérios v3 (regras com contexto) e checagem de coerência do laudo
-**Pronta para publicar:** v0.47 — gravação retomável integrada e tela ligada pedida na hora do toque (branch `feat/gravacao-retomavel-v047`, aguardando aprovação do Marcelo para ir à `main`)
+**Estado em produção:** v0.47 — gravação retomável integrada e tela ligada pedida na hora do toque (publicada em 08/12/2026, conferida no ar às 07:55)
 **App:** https://fala-direito.pages.dev · **GitHub:** https://github.com/marcelomendesnai/fala-direito · **Notion:** https://app.notion.com/p/43040f5d229c81c78783df9c4d7e3f0f
 
 ## Propósito do projeto
@@ -196,10 +195,11 @@ Teste local (navegador do PC com microfone simulado e com a mesma regra do iPhon
 - v0.47: pedido feito no toque, aceito, tela preta ligada; interrupção simulada pausou e salvou 13 trechos; ao reabrir, "Gravação recuperada" com o tempo certo; Retomar criou a parte 2 com a tela ligada de novo; Parar juntou 2 partes; transcrição das 2 partes em ordem, com o aviso de conferir locutores; áudio local apagado depois.
 - Trava solta à força durante a gravação: um toque pediu de novo e foi aceito.
 - Ainda falta a prova no iPhone de verdade (bloqueio real da tela e retomada).
+- Publicada em 08/12/2026 com aprovação do Marcelo: `main` em `b0a6754`; o app no ar mostra v0.47, serve `recording-store.js` e o servidor responde.
 
 ## Próxima etapa (v0.47)
 
-- Depois de publicada, abrir o app no iPhone, gravar com o Bloqueio Automático no padrão e conferir que a tela não apaga além do tempo normal de bloqueio.
+- Abrir o app no iPhone, gravar com o Bloqueio Automático no padrão e conferir que a tela não apaga além do tempo normal de bloqueio.
 - No meio de uma gravação, bloquear a tela de propósito, reabrir, tocar em Retomar, parar e conferir a transcrição completa das duas partes.
 - Se aparecer o aviso de bloqueio automático, registrar a versão do iOS: o pedido de tela ligada pode estar sendo recusado por outro motivo.
 
